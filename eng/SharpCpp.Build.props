@@ -1,4 +1,6 @@
 <Project>
+  <!-- A solution that hosts SharpCpp can set the build root and the output paths in this file. -->
+  <Import Project="$(SolutionDir)SharpCpp.Host.props" Condition="'$(SolutionDir)' != '' and Exists('$(SolutionDir)SharpCpp.Host.props')" />
   <PropertyGroup>
     <SharpCppBuildPropsImported>true</SharpCppBuildPropsImported>
     <SharpCppRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</SharpCppRoot>
@@ -7,9 +9,6 @@
     <SharpCppBuildRoot Condition="'$(SharpCppBuildRoot)' == '' and '$(SolutionDir)' != ''">$([System.IO.Path]::GetFullPath('$(SolutionDir)/build'))</SharpCppBuildRoot>
     <SharpCppBuildRoot Condition="'$(SharpCppBuildRoot)' == ''">$([System.IO.Path]::GetFullPath('$(SharpCppRoot)/build'))</SharpCppBuildRoot>
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
-    <SharpCppManagedOutputRoot Condition="'$(SharpCppManagedOutputRoot)' == '' and '$(BuildingSolutionFile)' == 'true' and '$(SolutionDir)' != '$(SharpCppRoot)/'">$(SharpCppBuildRoot)/bin/$(Configuration)/host/extern</SharpCppManagedOutputRoot>
-    <SharpCppOutputDir Condition="'$(SharpCppOutputDir)' == '' and '$(BuildingSolutionFile)' == 'true' and '$(SolutionDir)' != '$(SharpCppRoot)/'">$(SharpCppManagedOutputRoot)</SharpCppOutputDir>
-    <SharpCppIntermediateRoot Condition="'$(SharpCppIntermediateRoot)' == '' and '$(BuildingSolutionFile)' == 'true' and '$(SolutionDir)' != '$(SharpCppRoot)/'">$(SharpCppBuildRoot)/obj/managed/tools</SharpCppIntermediateRoot>
 
     <SharpCppNativePreset Condition="'$(SharpCppNativePreset)' == ''">dev</SharpCppNativePreset>
     <SharpCppCMakeCommand Condition="'$(SharpCppCMakeCommand)' == ''">cmake</SharpCppCMakeCommand>

@@ -80,16 +80,13 @@
 
   <Target Name="SharpCppStageManagedGeneratorDependency"
           AfterTargets="Build"
-      Condition="'$(BuildingSolutionFile)' == 'true' and '$(OutputType)' == 'Library' and '$(CopyBuildOutputToOutputDirectory)' != 'false' and '$(SolutionDir)' != ''">
-    <PropertyGroup>
-      <SharpCppHostToolsOutputDir>$([System.IO.Path]::GetFullPath('$(SolutionDir)/build/bin/$(Configuration)/host/tools'))</SharpCppHostToolsOutputDir>
-    </PropertyGroup>
-    <MakeDir Directories="$(SharpCppHostToolsOutputDir)" />
+      Condition="'$(BuildingSolutionFile)' == 'true' and '$(OutputType)' == 'Library' and '$(CopyBuildOutputToOutputDirectory)' != 'false' and '$(SharpCppGeneratorDependencyStageDir)' != ''">
+    <MakeDir Directories="$(SharpCppGeneratorDependencyStageDir)" />
     <Copy SourceFiles="$(TargetPath)"
-          DestinationFolder="$(SharpCppHostToolsOutputDir)"
+          DestinationFolder="$(SharpCppGeneratorDependencyStageDir)"
           SkipUnchangedFiles="true" />
     <Copy SourceFiles="$(TargetDir)$(TargetName).pdb"
-          DestinationFolder="$(SharpCppHostToolsOutputDir)"
+          DestinationFolder="$(SharpCppGeneratorDependencyStageDir)"
           Condition="Exists('$(TargetDir)$(TargetName).pdb')"
           SkipUnchangedFiles="true" />
   </Target>
