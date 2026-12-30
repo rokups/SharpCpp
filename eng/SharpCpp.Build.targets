@@ -59,9 +59,9 @@
   <!-- RedBolt compatibility (see SharpCppLegacyOutput). RedBolt reads the generator libraries from host/tools. -->
   <Target Name="SharpCppStageManagedGeneratorDependency"
           AfterTargets="Build"
-          Condition="'$(SharpCppLegacyOutput)' == 'true' and '$(BuildingSolutionFile)' == 'true' and '$(OutputType)' == 'Library' and '$(CopyBuildOutputToOutputDirectory)' != 'false' and '$(SolutionDir)' != ''">
+          Condition="'$(SharpCppLegacyOutput)' == 'true' and '$(BuildingSolutionFile)' == 'true' and '$(OutputType)' == 'Library' and '$(CopyBuildOutputToOutputDirectory)' != 'false'">
     <PropertyGroup>
-      <SharpCppHostToolsOutputDir>$([System.IO.Path]::GetFullPath('$(SolutionDir)/build/bin/$(Configuration)/host/tools'))</SharpCppHostToolsOutputDir>
+      <SharpCppHostToolsOutputDir>$([System.IO.Path]::GetFullPath('$(SharpCppBuildRoot)/bin/$(Configuration)/host/tools'))</SharpCppHostToolsOutputDir>
     </PropertyGroup>
     <MakeDir Directories="$(SharpCppHostToolsOutputDir)" />
     <Copy SourceFiles="$(TargetPath)"
